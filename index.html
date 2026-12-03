@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty Feed — 뷰티 콘텐츠 한눈에</title>
+<meta name="description" content="매거진·업계뉴스·제품 랭킹·유튜브·틱톡·레딧까지, 여러 곳의 뷰티 콘텐츠를 한 화면에서 모아 봅니다.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>">
+<style>
+:root{--bg:#faf7f5;--card:#fff;--ink:#1d1a1a;--sub:#756d6b;--line:#ebe4e0;--acc:#e0446b;--acc-soft:#fde9ee;--chip:#f3edea;--shadow:0 1px 2px rgba(40,20,20,.05),0 6px 20px rgba(40,20,20,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#141213;--card:#1e1b1c;--ink:#f3eeec;--sub:#a39a98;--line:#2e292a;--acc:#ff6f93;--acc-soft:#3a1f28;--chip:#272223;--shadow:none}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 8px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}
+h1 span{color:var(--acc)}
+.tagline{color:var(--sub);font-size:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:13px;color:var(--sub)}
+.stat b{color:var(--ink);font-size:16px;margin-right:4px}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:8px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 40px 0 40px;font:inherit;outline:none}
+.search input:focus{border-color:var(--acc)}
+.search:before{content:"⌕";position:absolute;left:14px;top:7px;font-size:20px;color:var(--sub)}
+.search button{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;background:none;color:var(--sub);font-size:18px;display:none}
+select{height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:0 10px;font:inherit;max-width:190px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid transparent;background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
+.chip small{color:var(--sub);margin-left:4px}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip.on small{color:inherit;opacity:.7}
+.chips .label{flex:none;font-size:12px;color:var(--sub);align-self:center;margin-right:2px;width:38px}
+.trend{margin:18px 0 4px}
+.trend h2,.sec h2{font-size:14px;margin:0 0 8px;color:var(--sub);font-weight:600}
+.trend .chips{flex-wrap:wrap;overflow:visible;padding:0}
+.trend .chip{background:var(--acc-soft);color:var(--acc);font-weight:600}
+.trend .chip small{color:var(--acc);opacity:.7;font-weight:400}
+.result{display:flex;justify-content:space-between;align-items:center;margin:18px 0 10px;color:var(--sub);font-size:13px}
+.result button{border:0;background:none;color:var(--acc);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding-bottom:40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow);position:relative;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.thumb{aspect-ratio:4/3;background:var(--chip);position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1;background:var(--chip)}
+.thumb.sq{aspect-ratio:1/1}.thumb.sq img{object-fit:contain;background:#fff}
+.thumb.tall{aspect-ratio:3/4}
+.thumb .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;opacity:.35}
+.badge{z-index:2;position:absolute;left:8px;top:8px;background:rgba(20,15,15,.78);color:#fff;font-size:11px;padding:3px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.rank{z-index:2;position:absolute;left:8px;bottom:8px;background:var(--acc);color:#fff;font-weight:700;font-size:12px;padding:3px 9px;border-radius:8px}
+.save{z-index:2;position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#b9aeab;font-size:15px;line-height:30px;padding:0}
+.save.on{color:var(--acc)}
+.body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.src{font-size:12px;color:var(--sub);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.src .t{color:var(--acc);font-weight:600}
+.title{font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.01em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.desc{font-size:13px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.meta span{font-size:11.5px;background:var(--chip);border-radius:6px;padding:2px 7px;color:var(--sub)}
+.empty{padding:70px 0;text-align:center;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:22px 0 50px;color:var(--sub);font-size:12.5px}
+footer details{margin-top:8px}
+footer .srcs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+footer .srcs a{border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+@media (max-width:640px){.wrap{padding:0 12px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.body{padding:10px}.title{font-size:14px}h1{font-size:22px}select{max-width:120px}.desc{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><h1>Beauty <span>Feed</span></h1><div class="tagline">여러 곳의 뷰티 콘텐츠를 한 화면에서</div></div>
+    <div class="stats" id="stats"></div>
+  </header>
+</div>
+<div class="bar"><div class="wrap">
+  <div class="row">
+    <div class="search"><input id="q" type="search" placeholder="제목·브랜드·키워드 검색 (예: PDRN, 쿠션, retinol)" autocomplete="off"><button id="qx" aria-label="지우기">✕</button></div>
+    <select id="source" aria-label="출처"></select>
+    <select id="sort" aria-label="정렬"><option value="mix">골고루</option><option value="new">최신순</option><option value="src">출처별</option></select>
+  </div>
+  <div class="chips" id="types"></div>
+  <div class="chips" id="topics"></div>
+  <div class="chips" id="regions"></div>
+</div></div>
+<div class="wrap">
+  <div class="trend"><h2>지금 많이 언급되는 키워드</h2><div class="chips" id="trend"></div></div>
+  <div class="result"><span id="count"></span><button id="reset">필터 초기화</button></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>조건에 맞는 콘텐츠가 없어요.</div>
+  <div id="sentinel" style="height:1px"></div>
+</div>
+<footer><div class="wrap">
+  <div id="gen"></div>
+  <div>각 콘텐츠의 저작권은 원 출처에 있으며, 카드를 누르면 원문으로 이동합니다.</div>
+  <details><summary>수집 출처 전체 보기</summary><div class="srcs" id="srcs"></div></details>
+</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+const TYPE_ICON={"매거진":"📰","업계뉴스":"📈","뉴스":"🗞️","제품랭킹":"🏆","영상":"▶️","커뮤니티":"💬","소셜":"📱","블로그":"✍️"};
+const REGION_LABEL={KR:"🇰🇷 한국",US:"🇺🇸 미국",JP:"🇯🇵 일본",UK:"🇬🇧 영국",EU:"🇪🇺 유럽",TH:"🇹🇭 태국",Global:"🌏 글로벌",Asia:"🌏 아시아"};
+const TRENDS=[["PDRN","pdrn|피디알엔|리쥬란|salmon dna"],["레티놀","레티놀|retinol|retinal"],["펩타이드","펩타이드|peptide"],["콜라겐","콜라겐|collagen"],["선케어","선크림|선케어|자외선|sunscreen|spf|日焼け"],["쿠션","쿠션|cushion"],["립","립스틱|립밤|립 |틴트|lip |lipstick|リップ"],["마스크팩","마스크팩|마스크 팩|sheet mask|face mask|모델링"],["토너패드","패드|toner pad"],["세럼·앰플","세럼|앰플|serum|美容液"],["향수","향수|퍼퓸|perfume|fragrance|香水"],["헤어","헤어|샴푸|hair|ヘア"],["네일","네일|nail|ネイル"],["홀리데이","홀리데이|holiday|연말|크리스마스|christmas|gift"],["올리브영","올리브영|olive young|올영"],["다이소","다이소|daiso"],["K-뷰티","k-?뷰티|k-?beauty|korean"],["메디큐브","메디큐브|medicube"],["토리든","토리든|torriden"],["아누아","아누아|anua"],["메디힐","메디힐|mediheal"],["어워즈","어워즈|awards?|ベストコスメ|베스트"],["시술·더마","시술|레이저|보톡스|botox|filler|laser|더마|derm"],["수출·실적","수출|매출|실적|revenue|sales"],["세일","cyber monday|black friday|세일|할인|deal"]];
+const TMAP=Object.fromEntries(TRENDS.map(([n,rx])=>[n,new RegExp(rx,"i")]));
+let D=null,state={q:"",type:"",topic:"",region:"",source:"",sort:"mix",saved:false},shown=0,list=[];
+const saved=new Set(JSON.parse(localStorage.getItem("bf_saved")||"[]"));
+const PAGE=60;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function readHash(){const p=new URLSearchParams(location.hash.slice(1));for(const k of ["q","type","topic","region","source","sort"])if(p.has(k))state[k]=p.get(k);state.saved=p.get("saved")==="1"}
+function writeHash(){const p=new URLSearchParams();for(const k of ["q","type","topic","region","source"])if(state[k])p.set(k,state[k]);if(state.sort!=="mix")p.set("sort",state.sort);if(state.saved)p.set("saved","1");history.replaceState(null,"","#"+p.toString())}
+
+function match(i,skip){
+  if(skip!=="type"&&state.type&&i.type!==state.type)return false;
+  if(skip!=="topic"&&state.topic&&i.topic!==state.topic)return false;
+  if(skip!=="region"&&state.region&&i.region!==state.region)return false;
+  if(skip!=="source"&&state.source&&i.sid!==state.source)return false;
+  if(state.saved&&!saved.has(i.id))return false;
+  const tr=TMAP[state.q];
+  if(tr){if(!tr.test(i.title))return false}
+  else if(state.q){const terms=state.q.toLowerCase().split(/\s+/).filter(Boolean);if(!terms.every(t=>i._s.includes(t)))return false}
+  return true;
+}
+function counts(key,skip){const c={};for(const i of D.items)if(match(i,skip))c[i[key]]=(c[i[key]]||0)+1;return c}
+function chipRow(el,label,key,order){
+  const c=counts(key,key);const total=Object.values(c).reduce((a,b)=>a+b,0);
+  const keys=(order||Object.keys(c)).filter(k=>c[k]||state[key]===k).sort((a,b)=>order?0:(c[b]||0)-(c[a]||0));
+  el.innerHTML=`<span class="label">${label}</span><button class="chip ${state[key]?"":"on"}" data-k="${key}" data-v="">전체<small>${total.toLocaleString()}</small></button>`+
+    keys.map(k=>`<button class="chip ${state[key]===k?"on":""}" data-k="${key}" data-v="${esc(k)}">${key==="type"?(TYPE_ICON[k]||"")+" ":""}${esc(key==="region"?(REGION_LABEL[k]||k):k)}<small>${(c[k]||0).toLocaleString()}</small></button>`).join("");
+}
+function mixOrder(arr){ // round-robin across sources so every source surfaces early
+  const g=new Map();for(const i of arr){if(!g.has(i.sid))g.set(i.sid,[]);g.get(i.sid).push(i)}
+  const groups=[...g.values()].map(a=>a.sort((x,y)=>x.ord-y.ord));
+  // interleave source types: stable shuffle by a hash so order is consistent
+  groups.sort((a,b)=>hash(a[0].sid)-hash(b[0].sid));
+  const out=[];for(let r=0;out.length<arr.length;r++)for(const a of groups)if(a[r])out.push(a[r]);return out;
+}
+function hash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%9973;return h}
+function card(i){
+  const shape=i.type==="제품랭킹"?"sq":(i.type==="소셜"?"tall":"");
+  const rank=i.meta.find(m=>/^(#\d+|\d+위|\d+位)$/.test(m));
+  const meta=i.meta.filter(m=>m!==rank).slice(0,4);
+  const img=i.img?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(i.img)}" alt="" onerror="this.remove()">`:"";
+  return `<a class="card" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">
+    <div class="thumb ${shape}"><div class="ph">${TYPE_ICON[i.type]||"💄"}</div>${img}<span class="badge">${TYPE_ICON[i.type]||""} ${esc(i.type)}</span>${rank?`<span class="rank">${esc(rank)}</span>`:""}
+    <button class="save ${saved.has(i.id)?"on":""}" data-id="${i.id}" aria-label="저장">♥</button></div>
+    <div class="body"><div class="src"><span>${esc(i.source)}</span><span class="t">${esc(i.topic)}</span>${i.date?`<span>${i.date.slice(5).replace("-",".")}</span>`:""}</div>
+    <div class="title">${esc(i.title)}</div>${i.desc?`<div class="desc">${esc(i.desc)}</div>`:""}
+    ${meta.length?`<div class="meta">${meta.map(m=>`<span>${esc(m)}</span>`).join("")}</div>`:""}</div></a>`;
+}
+function more(){const next=list.slice(shown,shown+PAGE);$("#grid").insertAdjacentHTML("beforeend",next.map(card).join(""));shown+=next.length}
+function render(){
+  list=D.items.filter(i=>match(i));
+  if(state.sort==="new")list.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||a.ord-b.ord);
+  else if(state.sort==="src")list.sort((a,b)=>a.source.localeCompare(b.source,"ko")||a.ord-b.ord);
+  else list=mixOrder(list);
+  chipRow($("#types"),"유형","type",Object.keys(TYPE_ICON));chipRow($("#topics"),"주제","topic");chipRow($("#regions"),"지역","region");
+  const sc=counts("sid","source");
+  $("#source").innerHTML=`<option value="">모든 출처 (${Object.keys(sc).length})</option>`+Object.entries(D.sources).filter(([k])=>sc[k]||state.source===k).sort((a,b)=>a[1].name.localeCompare(b[1].name,"ko")).map(([k,v])=>`<option value="${k}" ${state.source===k?"selected":""}>${esc(v.name)} (${sc[k]||0})</option>`).join("");
+  $("#sort").value=state.sort;$("#q").value=state.q;$("#qx").style.display=state.q?"block":"none";
+  $("#count").innerHTML=`<b style="color:var(--ink)">${list.length.toLocaleString()}</b>건${state.saved?" · 저장한 콘텐츠":""}`;
+  $("#grid").innerHTML="";shown=0;more();$("#empty").hidden=list.length>0;
+  document.querySelectorAll("#trend .chip").forEach(c=>c.classList.toggle("on",c.dataset.n===state.q));
+  writeHash();
+}
+function setTrend(){
+  const rows=TRENDS.map(([name,rx])=>{const r=new RegExp(rx,"i");return [name,D.items.filter(i=>r.test(i.title)).length,rx]}).filter(r=>r[1]>=5).sort((a,b)=>b[1]-a[1]).slice(0,18);
+  $("#trend").innerHTML=rows.map(([n,c,rx])=>`<button class="chip" data-rx="${esc(rx)}" data-n="${esc(n)}">${esc(n)}<small>${c}</small></button>`).join("");
+}
+document.addEventListener("click",e=>{
+  const s=e.target.closest(".save");if(s){e.preventDefault();const id=s.dataset.id;saved.has(id)?saved.delete(id):saved.add(id);localStorage.setItem("bf_saved",JSON.stringify([...saved]));s.classList.toggle("on");$("#savedStat b").textContent=saved.size;return}
+  const c=e.target.closest(".chip[data-k]");if(c){state[c.dataset.k]=c.dataset.v;render();return}
+  const t=e.target.closest(".chip[data-rx]");if(t){state.q=state.q===t.dataset.n?"":t.dataset.n;render();return}
+  if(e.target.closest("#savedStat")){state.saved=!state.saved;render();return}
+});
+let tm;
+$("#q").addEventListener("input",e=>{clearTimeout(tm);tm=setTimeout(()=>{state.q=e.target.value.trim();render()},180)});
+$("#qx").onclick=()=>{state.q="";render()};
+$("#source").onchange=e=>{state.source=e.target.value;render()};
+$("#sort").onchange=e=>{state.sort=e.target.value;render()};
+$("#reset").onclick=()=>{state={q:"",type:"",topic:"",region:"",source:"",sort:"mix",saved:false};render();scrollTo({top:0,behavior:"smooth"})};
+new IntersectionObserver(es=>{if(es[0].isIntersecting&&D&&shown<list.length)more()},{rootMargin:"900px"}).observe($("#sentinel"));
+
+fetch("data.json").then(r=>r.json()).then(d=>{
+  D=d;for(const i of d.items)i._s=(i.title+" "+i.source+" "+i.topic+" "+i.type+" "+(i.desc||"")+" "+i.meta.join(" ")).toLowerCase();
+  const byType={};for(const i of d.items)byType[i.type]=(byType[i.type]||0)+1;
+  $("#stats").innerHTML=`<div class="stat"><b>${d.items.length.toLocaleString()}</b>콘텐츠</div><div class="stat"><b>${Object.keys(d.sources).length}</b>출처</div><div class="stat"><b>${new Set(d.items.map(i=>i.region)).size}</b>지역</div><button class="stat" id="savedStat">♥ <b>${saved.size}</b>저장함</button>`;
+  $("#gen").textContent="수집 시각: "+new Date(d.generatedAt).toLocaleString("ko-KR",{dateStyle:"long",timeStyle:"short"});
+  $("#srcs").innerHTML=Object.values(d.sources).sort((a,b)=>b.count-a.count).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} · ${s.count}</a>`).join("");
+  readHash();setTrend();render();
+}).catch(e=>{$("#empty").hidden=false;$("#empty").textContent="데이터를 불러오지 못했어요: "+e.message});
+</script>
+</body>
+</html>
