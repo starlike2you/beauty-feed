@@ -241,7 +241,6 @@ dialog::backdrop{background:rgba(20,12,12,.5)}
 </main>
 
 <footer><div class="wrap">
-  <p id="gen"></p>
   <p>각 콘텐츠의 저작권은 원 출처에 있으며, 카드를 누르면 원문으로 이동합니다.</p>
   <details><summary>수집 출처 전체 보기</summary><div class="srcs" id="srcs"></div></details>
 </div></footer>
@@ -414,9 +413,7 @@ $("#req").addEventListener("click",e=>{if(e.target===$("#req"))$("#req").close()
 $("#grid").innerHTML='<div class="sk"></div>'.repeat(10);
 fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
   D=d;for(const i of d.items)i._s=(i.title+" "+i.source+" "+i.topic+" "+i.type+" "+(i.desc||"")+" "+i.meta.join(" ")).toLowerCase();
-  const when=new Date(d.generatedAt).toLocaleString("ko-KR",{month:"long",day:"numeric",hour:"numeric",minute:"2-digit"});
-  $("#lede").innerHTML=`매거진·랭킹·뉴스·영상·커뮤니티 <b>${Object.keys(d.sources).length}곳</b>에서 모은 뷰티 콘텐츠 <b>${num(d.items.length)}건</b> · ${when} 수집`;
-  $("#gen").textContent="수집 시각: "+new Date(d.generatedAt).toLocaleString("ko-KR",{dateStyle:"long",timeStyle:"short"});
+  $("#lede").innerHTML=`매거진·랭킹·뉴스·영상·커뮤니티 <b>${Object.keys(d.sources).length}곳</b>에서 모은 뷰티 콘텐츠 <b>${num(d.items.length)}건</b>`;
   $("#srcs").innerHTML=Object.values(d.sources).sort((a,b)=>b.count-a.count).map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} · ${s.count}</a>`).join("");
   readHash();setTrend();render();if(state.topic||state.region||state.source)setPanel(true);
 }).catch(e=>{$("#grid").innerHTML="";$("#lede").textContent="뷰티 콘텐츠 모아보기";$("#note").hidden=false;$("#note").innerHTML=`<b>데이터를 불러오지 못했어요</b>잠시 뒤 새로고침해 주세요. (${esc(e.message)})`});
